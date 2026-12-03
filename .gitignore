@@ -12,3 +12,4 @@ __pycache__/
 .vscode/
 docs/
 dbt_internal_packages/
+dbt_packages/
