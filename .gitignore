@@ -11,3 +11,4 @@ __pycache__/
 .DS_Store
 .vscode/
 docs/
+dbt_internal_packages/
