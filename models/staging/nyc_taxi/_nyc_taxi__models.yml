@@ -9,3 +9,46 @@ models:
         data_tests:
           - unique
           - not_null
+  - name: stg_nyc_taxi__yellow_trips
+    description: >
+      One row per TLC fare record for yellow taxis (Jan–Mar 2024). Not one row per trip:
+      refunds, disputes and voids appear as a negative record sharing the original trip's
+      key. Renamed and typed only; no rows filtered.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - vendor_id
+              - pickup_at
+              - dropoff_at
+              - pickup_location_id
+              - dropoff_location_id
+          config:
+            severity: warn
+    columns:
+      - name: pickup_at
+        data_tests:
+          - not_null
+      - name: dropoff_at
+        data_tests:
+          - not_null
+      - name: pickup_location_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_nyc_taxi__zones')
+                field: location_id
+      - name: dropoff_location_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_nyc_taxi__zones')
+                field: location_id
+      - name: payment_type_id
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6]          
+                quote: false           
+              config:
+                severity: warn
