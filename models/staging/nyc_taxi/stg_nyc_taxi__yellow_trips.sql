@@ -22,15 +22,15 @@ renamed as (
         cast(payment_type as int)             as payment_type_id,
 
         -- amounts
-        cast(fare_amount as decimal(10,2))    as fare_amount,
-        cast(extra as decimal(10,2))          as extra,
-        cast(mta_tax as decimal(10,2))         as mta_tax,
-        cast(tip_amount as decimal(10,2))       as tip_amount,
-        cast(tolls_amount as decimal(10,2))     as tolls_amount,
-        cast(improvement_surcharge as decimal(10,2)) as improvement_surcharge,
-        cast(congestion_surcharge as decimal(10,2))   as congestion_surcharge,
-        cast(Airport_fee as decimal(10,2))      as airport_fee,
-        cast(total_amount as decimal(10,2))     as total_amount,
+        {{ to_money('fare_amount') }}    as fare_amount,
+        {{ to_money('extra') }}          as extra,
+        {{ to_money('mta_tax') }}         as mta_tax,
+        {{ to_money('tip_amount') }}       as tip_amount,
+        {{ to_money('tolls_amount') }}     as tolls_amount,
+        {{ to_money('improvement_surcharge') }} as improvement_surcharge,
+        {{ to_money('congestion_surcharge') }}   as congestion_surcharge,
+        {{ to_money('Airport_fee') }}      as airport_fee,
+        {{ to_money('total_amount') }}     as total_amount,
 
         -- metadata
         _source_file
