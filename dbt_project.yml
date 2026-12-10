@@ -37,3 +37,13 @@ models:
       +materialized: view
     marts:
       +materialized: table
+seeds:
+  nyc_taxi:
+    payment_types:
+      +column_types:
+        payment_type_id: int
+        payment_type_name: string
+    rate_codes:
+      +column_types:
+        rate_code_id: int
+        rate_code_name: string
