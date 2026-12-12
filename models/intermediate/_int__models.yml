@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_trips_unioned
+    description: >
+      One row per TLC fare record for yellow and green taxis (Jan–Mar 2024), unioned from
+      the two staging models. Not one row per trip: refunds, disputes and voids appear as a
+      negative record sharing the original trip's key. Adds service_type; no rows filtered.
+    columns:
+      - name: service_type
+        description: Source taxi service (yellow or green), derived from the source relation.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['green', 'yellow']
