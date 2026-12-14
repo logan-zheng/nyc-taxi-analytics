@@ -31,3 +31,30 @@
   - Merged PR #3 before pushing review fixes → pushed a fix straight to main. Push fixes first, then merge.
 - Next week's one deliverable: payment type + rate code seeds, and `int_trips_unioned`
   combining yellow and green (handle column differences)
+
+## Week 2 (Dec 7–13)
+- Shipped:
+  - PR #6 `payment_types` + `rate_codes` seeds (TLC dictionary, Mar 2025), typed via `+column_types`
+  - PR #7 `int_trips_unioned` (table): yellow + green via `dbt_utils.union_relations`,
+    `service_type` column, first singular test (row count = sum of sources)
+  - README: materialization choices for every layer
+  - Finished dbt Learn: Materializations Fundamentals; Analyses and Seeds
+- Learned:
+  - Materializations: view vs table vs incremental vs ephemeral; config precedence
+    (model `config()` > YAML > `dbt_project.yml`)
+  - `is_incremental()` is false on first run and with `--full-refresh`, which is why
+    `{{ this }}` filters go inside the `if` block
+  - `union_relations` matches columns by name (`union all` matches by position), fills missing
+    columns with typed nulls, casts to the first relation's types; needs relations built first
+  - Singular tests: return failing rows; check they can fail
+  - Test where data can change, not every layer (no repeat `relationships` tests on the union)
+  - YAML gotchas: missing `columns:` turns config into description text silently;
+    `: ` inside unquoted text; spaces after commas in seed CSVs
+  - Counts: 9,554,778 yellow + 167,585 green = 9,722,363 (green 1.7%)
+- Applied at work: ideas behind seed that some of the small tables can stay as a csv. 
+- Stuck on:
+  - `dbt seed` ran 5+ min: the sql warehouse was not on.
+  - Merged PRs before pushing review fixes (3 times). Fix: push fixes → re-check → merge
+  - Old dbt Learn course names changed on learn.getdbt.com
+- Next week's one deliverable: generic + singular + one custom generic test, severity configs,
+  source freshness (Week 3: testing)
