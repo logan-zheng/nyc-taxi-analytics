@@ -35,7 +35,7 @@ models:
               config:
                 warn_if: ">0"
                 error_if: ">500"
-              store_failures: true
+                store_failures: true
       - name: dropoff_at
         data_tests:
           - not_null

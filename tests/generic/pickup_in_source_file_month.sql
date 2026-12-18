@@ -15,6 +15,6 @@ with checked as (
 
 select *
 from checked
-where trunc(cast(event_at as date), 'MM') != file_month   
+where trunc(cast(event_at as date), 'MM') != file_month
 
 {% endtest %}
