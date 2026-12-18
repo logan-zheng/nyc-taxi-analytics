@@ -24,14 +24,18 @@ models:
               - pickup_location_id
               - dropoff_location_id
           config:
-            severity: warn
+            where: "total_amount >= 0"
+            warn_if: ">0"
+            error_if: ">100"
     columns:
       - name: pickup_at
         data_tests:
           - not_null
           - pickup_in_source_file_month:
               config:
-                severity: warn
+                warn_if: ">0"
+                error_if: ">500"
+              store_failures: true
       - name: dropoff_at
         data_tests:
           - not_null
@@ -67,14 +71,18 @@ models:
               - pickup_location_id
               - dropoff_location_id
           config:
-            severity: warn
+            where: "total_amount >= 0"
+            warn_if: ">0"
+            error_if: ">100"
     columns:
       - name: pickup_at
         data_tests:
           - not_null
           - pickup_in_source_file_month:
               config:
-                severity: warn
+                warn_if: ">0"
+                error_if: ">150"
+                store_failures: true
       - name: dropoff_at
         data_tests:
           - not_null
