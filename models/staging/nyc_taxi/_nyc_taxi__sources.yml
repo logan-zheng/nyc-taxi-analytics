@@ -4,7 +4,14 @@ sources:
   - name: nyc_taxi_raw
     database: workspace        # Unity Catalog catalog
     schema: nyc_taxi_raw
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 35, period: day}
+        error_after: {count: 45, period: day}
     tables:
       - name: yellow_tripdata
       - name: green_tripdata
       - name: taxi_zone_lookup
+        config:
+          freshness: null
