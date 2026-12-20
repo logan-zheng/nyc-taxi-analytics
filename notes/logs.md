@@ -58,3 +58,32 @@
   - Old dbt Learn course names changed on learn.getdbt.com
 - Next week's one deliverable: generic + singular + one custom generic test, severity configs,
   source freshness (Week 3: testing)
+
+## Week 3 (Dec 14–20)
+- Shipped:
+  - PR #9 custom generic test `pickup_in_source_file_month` on yellow + green staging;
+    blanket `severity: warn` replaced with `where` filters + `warn_if`/`error_if` thresholds;
+    `store_failures` on; README overview + typo fixed
+  - PR #10 `_loaded_at` load timestamp on all raw tables + source freshness
+    (warn 35 days / error 45, zones excluded)
+  - Finished dbt Learn: Advanced Testing
+- Learned:
+  - 4 test types: built-in generic, package generic, singular, custom generic
+    (`{% test %}` in `tests/generic/`). Make it generic once it applies to 2+ models
+  - `severity: warn` disables `error_if` entirely. For "warn a little, fail a lot", keep
+    severity default and set both thresholds
+  - Precise exception → `where` (reversals: `total_amount >= 0`);
+    explained-but-imprecise exception → thresholds (bad pickup dates, vendor 2 resubmissions)
+  - Week 1 grain finding was *almost* right: after filtering reversals, 17 yellow duplicate
+    groups remain, all vendor 2 (16 near-identical pairs + 1 exact copy), likely resubmissions
+  - Bad pickup months: 56 yellow (0.0006%), 18 green (0.011%)
+  - Source freshness: `dbt source freshness` is a separate command (not in `dbt build`);
+    needs a load-time column, not an event-time column; v1.10 puts `freshness` and
+    `loaded_at_field` under `config:`; `freshness: null` to exclude a table
+  - Generic test bugs: referencing the pre-alias column name; comparing a timestamp to a month
+- Applied at work: freshness check on a Guest Health model
+- Stuck on:
+  - YAML indentation: `store_failures` outside `config:` was silently ignored
+  - README fixes left out of merged PRs again; now reading the Files tab before every merge
+- Next week's one deliverable: dbt docs generated, README tidied, M1 LinkedIn post
+  (Week 4, light holiday week, closes M1)
