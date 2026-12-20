@@ -14,4 +14,4 @@ sources:
       - name: green_tripdata
       - name: taxi_zone_lookup
         config:
-          freshness: null  
+          freshness: null
