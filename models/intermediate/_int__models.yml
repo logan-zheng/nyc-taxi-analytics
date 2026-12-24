@@ -8,9 +8,53 @@ models:
       negative record sharing the original trip's key. Adds service_type; no rows filtered.
     columns:
       - name: service_type
-        description: Source taxi service (yellow or green), derived from the source relation.
+        description: '{{ doc("service_type") }}'
         data_tests:
           - not_null
           - accepted_values:
               arguments:
                 values: ['green', 'yellow']
+      - name: vendor_id
+        description: '{{ doc("vendor_id") }}'
+      - name: rate_code_id
+        description: '{{ doc("rate_code_id") }}'
+      - name: pickup_location_id
+        description: '{{ doc("pickup_location_id") }}'
+      - name: dropoff_location_id
+        description: '{{ doc("dropoff_location_id") }}'
+      - name: trip_type_id
+        description: '{{ doc("trip_type_id") }}'
+      - name: pickup_at
+        description: '{{ doc("pickup_at") }}'
+      - name: dropoff_at
+        description: '{{ doc("dropoff_at") }}'
+      - name: passenger_count
+        description: '{{ doc("passenger_count") }}'
+      - name: trip_distance
+        description: '{{ doc("trip_distance") }}'
+      - name: is_store_and_forward
+        description: '{{ doc("is_store_and_forward") }}'
+      - name: payment_type_id
+        description: '{{ doc("payment_type_id") }}'
+      - name: fare_amount
+        description: '{{ doc("fare_amount") }}'
+      - name: extra
+        description: '{{ doc("extra") }}'
+      - name: mta_tax
+        description: '{{ doc("mta_tax") }}'
+      - name: tip_amount
+        description: '{{ doc("tip_amount") }}'
+      - name: tolls_amount
+        description: '{{ doc("tolls_amount") }}'
+      - name: improvement_surcharge
+        description: '{{ doc("improvement_surcharge") }}'
+      - name: congestion_surcharge
+        description: '{{ doc("congestion_surcharge") }}'
+      - name: airport_fee
+        description: '{{ doc("airport_fee") }}'
+      - name: ehail_fee
+        description: '{{ doc("ehail_fee") }}'
+      - name: total_amount
+        description: '{{ doc("total_amount") }}'
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
