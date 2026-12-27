@@ -5,10 +5,11 @@ models:
     description: One row per NYC taxi zone, cleaned from the TLC lookup CSV.
     columns:
       - name: location_id
-        description: TLC zone ID, joins to PULocationID / DOLocationID on trips.
+        description: '{{ doc("location_id") }}'
         data_tests:
           - unique
           - not_null
+
   - name: stg_nyc_taxi__yellow_trips
     description: >
       One row per TLC fare record for yellow taxis (Jan–Mar 2024). Not one row per trip:
@@ -28,7 +29,26 @@ models:
             warn_if: ">0"
             error_if: ">100"
     columns:
+      - name: vendor_id
+        description: '{{ doc("vendor_id") }}'
+      - name: rate_code_id
+        description: '{{ doc("rate_code_id") }}'
+      - name: pickup_location_id
+        description: '{{ doc("pickup_location_id") }}'
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_nyc_taxi__zones')
+                field: location_id
+      - name: dropoff_location_id
+        description: '{{ doc("dropoff_location_id") }}'
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_nyc_taxi__zones')
+                field: location_id
       - name: pickup_at
+        description: '{{ doc("pickup_at") }}'
         data_tests:
           - not_null
           - pickup_in_source_file_month:
@@ -37,25 +57,42 @@ models:
                 error_if: ">500"
                 store_failures: true
       - name: dropoff_at
+        description: '{{ doc("dropoff_at") }}'
         data_tests:
           - not_null
-      - name: pickup_location_id
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('stg_nyc_taxi__zones')
-                field: location_id
-      - name: dropoff_location_id
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('stg_nyc_taxi__zones')
-                field: location_id
+      - name: passenger_count
+        description: '{{ doc("passenger_count") }}'
+      - name: trip_distance
+        description: '{{ doc("trip_distance") }}'
+      - name: is_store_and_forward
+        description: '{{ doc("is_store_and_forward") }}'
       - name: payment_type_id
+        description: '{{ doc("payment_type_id") }}'
         data_tests:
           - accepted_values:
               arguments:
-                values: [0, 1, 2, 3, 4, 5, 6]      
+                values: [0, 1, 2, 3, 4, 5, 6]
+      - name: fare_amount
+        description: '{{ doc("fare_amount") }}'
+      - name: extra
+        description: '{{ doc("extra") }}'
+      - name: mta_tax
+        description: '{{ doc("mta_tax") }}'
+      - name: tip_amount
+        description: '{{ doc("tip_amount") }}'
+      - name: tolls_amount
+        description: '{{ doc("tolls_amount") }}'
+      - name: improvement_surcharge
+        description: '{{ doc("improvement_surcharge") }}'
+      - name: congestion_surcharge
+        description: '{{ doc("congestion_surcharge") }}'
+      - name: airport_fee
+        description: '{{ doc("airport_fee") }}'
+      - name: total_amount
+        description: '{{ doc("total_amount") }}'
+      - name: _source_file
+        description: '{{ doc("source_file") }}'
+
   - name: stg_nyc_taxi__green_trips
     description: >
       One row per TLC fare record for green taxis (Jan–Mar 2024). Not one row per trip:
@@ -75,7 +112,32 @@ models:
             warn_if: ">0"
             error_if: ">100"
     columns:
+      - name: vendor_id
+        description: '{{ doc("vendor_id") }}'
+      - name: rate_code_id
+        description: '{{ doc("rate_code_id") }}'
+      - name: pickup_location_id
+        description: '{{ doc("pickup_location_id") }}'
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_nyc_taxi__zones')
+                field: location_id
+      - name: dropoff_location_id
+        description: '{{ doc("dropoff_location_id") }}'
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_nyc_taxi__zones')
+                field: location_id
+      - name: trip_type_id
+        description: '{{ doc("trip_type_id") }}'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2]
       - name: pickup_at
+        description: '{{ doc("pickup_at") }}'
         data_tests:
           - not_null
           - pickup_in_source_file_month:
@@ -84,27 +146,38 @@ models:
                 error_if: ">150"
                 store_failures: true
       - name: dropoff_at
+        description: '{{ doc("dropoff_at") }}'
         data_tests:
           - not_null
-      - name: pickup_location_id
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('stg_nyc_taxi__zones')
-                field: location_id
-      - name: dropoff_location_id
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('stg_nyc_taxi__zones')
-                field: location_id
+      - name: passenger_count
+        description: '{{ doc("passenger_count") }}'
+      - name: trip_distance
+        description: '{{ doc("trip_distance") }}'
+      - name: is_store_and_forward
+        description: '{{ doc("is_store_and_forward") }}'
       - name: payment_type_id
+        description: '{{ doc("payment_type_id") }}'
         data_tests:
           - accepted_values:
               arguments:
                 values: [0, 1, 2, 3, 4, 5, 6]
-      - name: trip_type_id
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: [1,2]      
+      - name: fare_amount
+        description: '{{ doc("fare_amount") }}'
+      - name: extra
+        description: '{{ doc("extra") }}'
+      - name: mta_tax
+        description: '{{ doc("mta_tax") }}'
+      - name: tip_amount
+        description: '{{ doc("tip_amount") }}'
+      - name: tolls_amount
+        description: '{{ doc("tolls_amount") }}'
+      - name: improvement_surcharge
+        description: '{{ doc("improvement_surcharge") }}'
+      - name: congestion_surcharge
+        description: '{{ doc("congestion_surcharge") }}'
+      - name: ehail_fee
+        description: '{{ doc("ehail_fee") }}'
+      - name: total_amount
+        description: '{{ doc("total_amount") }}'
+      - name: _source_file
+        description: '{{ doc("source_file") }}'

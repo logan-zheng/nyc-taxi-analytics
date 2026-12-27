@@ -10,6 +10,5 @@ __pycache__/
 # OS / editor
 .DS_Store
 .vscode/
-docs/
 dbt_internal_packages/
 dbt_packages/
