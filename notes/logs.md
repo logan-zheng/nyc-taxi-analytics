@@ -87,3 +87,35 @@
   - README fixes left out of merged PRs again; now reading the Files tab before every merge
 - Next week's one deliverable: dbt docs generated, README tidied, M1 LinkedIn post
   (Week 4, light holiday week, closes M1)
+
+## Week 4 (Dec 21–27): M1 complete
+- Shipped:
+  - PR #12 `models/docs.md`: doc blocks for every shared trip column; all columns on
+    yellow, green, zones and `int_trips_unioned` documented via `{{ doc() }}`
+  - `docs/lineage.png`: lineage graph (sources → staging → intermediate, seeds)
+  - README: lineage, data quality findings table, how-to-run
+  - Finished DataCamp: Intermediate dbt
+- Learned:
+  - Snapshots (SCD2): `timestamp` strategy (trusts `updated_at`) vs `check` (compares listed
+    columns; for sources without a reliable `updated_at`). `dbt_valid_to = null` = current
+    version. Snapshots keep history across runs, so they can't be rebuilt from scratch like
+    a model: they run separately in `snapshots/`
+  - Doc blocks: write once, reuse with `{{ doc('name') }}`; block names can't start with `_`
+  - `dbt docs generate` (builds `manifest.json` + `catalog.json` + `index.html`) vs
+    `dbt docs serve` (local site); `catalog.json` comes from querying the warehouse
+  - Descriptions should record what the data actually does (reversals, Flex Fare nulls,
+    vendor 2 resubmissions), not restate column names
+- Applied at work: snapshots setting apply to data tables
+- Stuck on:
+  - Lineage screenshot missed from the first docs commit
+  - README update pushed straight to main (no PR)
+- Next week: buffer week (Dec 28 – Jan 3): rest. M2 starts Jan 4:
+  Kimball ch. 1–2 + bus matrix
+
+## M1 retrospective (Nov 30 – Dec 27)
+- 12 PRs merged. Staging (yellow, green, zones) + `int_trips_unioned`, 2 seeds,
+  1 macro, 1 custom generic test, 24 tests total, source freshness, full docs
+- Biggest finding: grain is fare record, not trip (reversal pairs + vendor 2 resubmissions)
+- Biggest habit fixed: read the PR's Files tab before merging. Fixes were left out of
+  merges 4 times in Weeks 1–3; none in Week 3–4 PRs after the rule
+- Carry into M2: decide `fct_trips` grain (net vs. flag reversals; handle resubmissions)
